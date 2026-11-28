@@ -1,0 +1,18 @@
+# Ambiente virtual
+.gw/
+
+# Arquivos temporários do Python
+__pycache__/
+*.py[cod]
+
+# Variáveis de ambiente e dados sensíveis
+.env
+.env.*
+!.env.example
+
+# Configurações locais do VS Code
+.vscode/
+
+# Arquivos temporários do Windows
+Thumbs.db
+Desktop.ini

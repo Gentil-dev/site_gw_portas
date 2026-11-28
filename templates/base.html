@@ -1,0 +1,100 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GW Portas{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+    <div class="container header-content">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="GW Portas - Página Inicial">
+            <img class="brand-icon" src="{{ url_for('static', filename='img/gw_icone-porta.png') }}" alt="Ícone GW Portas" width="24" height="32">
+            <div class="brand-text">
+                <strong>GW</strong><span class="brand-divider"></span><span class="brand-name">Portas</span>
+            </div>
+        </a>
+
+        <button class="menu-toggle" type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="main-nav">
+            <span aria-hidden="true">☰</span>
+        </button>
+
+        <nav id="main-nav" class="main-nav" aria-label="Menu principal">
+            <a href="{{ url_for('index') }}#inicio">Início</a>
+            <a href="{{ url_for('index') }}#wpc">WPC</a>
+            <a href="{{ url_for('index') }}#madeira">Madeira</a>
+            <a href="{{ url_for('index') }}#galeria">Galeria</a>
+            <a href="{{ url_for('index') }}#faq">FAQ</a>
+            <a href="{{ url_for('index') }}#empresa">Empresa</a>
+            <a href="{{ url_for('index') }}#contato">Contato</a>
+        </nav>
+
+        <a href="https://wa.me/5548996269951" class="btn btn-primary header-cta" target="_blank" rel="noopener">
+            Solicitar Orçamento
+        </a>
+    </div>
+    </header>
+    {% block content %}{% endblock %}
+
+    <footer id="contato" class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a class="brand" href="{{ url_for('index') }}" aria-label="GW Portas - Página Inicial">
+                    <img class="brand-icon" src="{{ url_for('static', filename='img/gw_icone-porta.png') }}" alt="Ícone GW Portas" width="24" height="32">
+                    <div class="brand-text">
+                        <strong>GW</strong><span class="brand-divider"></span><span class="brand-name">Portas</span>
+                    </div>
+                </a>
+                <p class="footer-desc">Rua: 406 B 207 Loja 1A, Morretes 
+                    Itapema/SC.</p>
+                <p class="footer-desc">Atendimento: Seg a 
+                    Sex, 8h às 18h</p>
+                <a href="https://www.instagram.com/gentil_gwportas" target="_blank" rel="noopener" class="footer-social">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    @gwportas
+                </a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('index') }}#inicio">Início</a></li>
+                    <li><a href="{{ url_for('index') }}#wpc">Portas WPC</a></li>
+                    <li><a href="{{ url_for('index') }}#madeira">Portas de Madeira</a></li>
+                    <li><a href="{{ url_for('index') }}#galeria">Galeria</a></li>
+                    <li><a href="{{ url_for('index') }}#faq">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contato</h3>
+                <ul class="footer-links">
+                    <li><a href="https://wa.me/5548996269951">WhatsApp: (48) 99626-9951</a></li>
+                    <li><a href="mailto:contato@gwportas.com.br">E-mail: contato@gwportas.com.br</a></li>                     
+                    <li><span>CNPJ: 064.711.895/0001-55/span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <small>© 2024 GW Portas. Todos os direitos reservados. Desenvolvido por Gentil.</small>
+        </div>
+    </footer>
+
+    <a class="whatsapp-float"
+       href="https://wa.me/5548996269951"
+       aria-label="Fale conosco pelo WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24"
+            fill="currentColor" aria-hidden="true">
+            <path d="M12 0a12 12 0 0 0-10.4 18L0 24l6.2-1.6A12 12 0 1 0 12 0zm0 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 3 1.3 3.2c.1.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.7.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.5-.1-.1-.4-.2-.9-.6z"/>
+        </svg>
+    </a>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>
