@@ -1,4 +1,4 @@
- {% extends "base.html" %}
+{% extends "base.html" %}
 
 {% block content %}
     <main>
@@ -11,7 +11,7 @@
                         Conheça nossos produtos
                     </a>
                 </div>
-                <div class="hero-image"></div>
+                <div class="hero-image" role="img" aria-label="Porta branca premium instalada em ambiente moderno de alto padrão"></div>
             </div>
         </section>
 
@@ -34,9 +34,9 @@
 
         <section id="wpc" class="product-section">
             <div class="container product-grid">
-                <img src="{{ url_for('static', filename='img/porta-wpc.webp') }}" alt="Porta WPC branca">
+                <img src="{{ url_for('static', filename='img/porta-wpc.webp') }}" alt="Porta WPC branca à prova d'água com batente e guarnições em banheiro moderno">
                 <div class="product-content">
-                    <h2>Porta WPC Branca</h2>
+                    <h2>Porta WPC Branca: Resistência e Elegância</h2>
                     <p>Ideal para ambientes úmidos.</p>
                     <ul class="product-benefits">
                         <li><svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> 100% à prova d'água</li>
@@ -46,8 +46,29 @@
                     </ul>
                     <details class="product-specs">
                         <summary>Especificações técnicas</summary>
-                        <p>A porta 100% WPC (Wood Plastic Composite, ou composto de madeira e plástico) é feita da mistura de fibras ou partículas de madeira com resinas plásticas(como PVC).</p>
-                        
+                        <div class="specs-content">
+                            <h4>Sobre a Porta 100% WPC</h4>
+                            <ul>
+                                <li><strong>Kit Completo:</strong> Porta pronta branco liso ou moldurado inclui folha, batente,ferragens e guarnições.</li>
+                                <li><strong>Estrutura:</strong> Fabricada em composto resistente à água, sem madeira comum que estufa ou apodrece.</li>
+                                <li><strong>Caixilhos (Batente):</strong> Possuem borrachas de vedação que amortecem o impacto, reduzem ruídos e melhoram o isolamento.</li>
+                            </ul>
+
+                            <h4>Principais Vantagens</h4>
+                            <ul>
+                                <li><strong>Resistência à água:</strong> Não absorve umidade, não incha, não empena e não apodrece.</li>
+                                <li><strong>Imune a pragas:</strong> Não atrai cupins e resiste ao mofo.</li>
+                                <li><strong>Baixa manutenção:</strong> Dispensa pinturas frequentes e tem limpeza simples.</li>
+                                <li><strong>Conforto:</strong> Folha de 4,5 cm de espessura para bom isolamento acústico e térmico.</li>
+                                <li><strong>Acabamento:</strong> Vistas (guarnições) WPC com 7 cm ou 8 cm de largura.</li>
+                            </ul>
+
+                            <h4>Onde costuma ser usada</h4>
+                            <ul>
+                                <li><strong>Áreas úmidas:</strong> Banheiros, lavanderias e cozinhas.</li>
+                                <li><strong>Regiões litorâneas:</strong> Ideal para locais com maresia e alta umidade.</li>
+                            </ul>
+                        </div>
                     </details>
                     <div class="product-offer-card">
                         <div class="product-price">
@@ -66,7 +87,7 @@
         <section id="madeira" class="product-section product-alternate">
             <div class="container product-grid">
                 <div class="product-content">
-                    <h2>Portas de madeira</h2>
+                    <h2>Portas de madeira Laqueada UV</h2>
                     <p>Elegância e acabamento para seus ambientes.</p>
                     <ul class="product-benefits">
                         <li><svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Acabamento premium</li>
@@ -75,8 +96,26 @@
                     </ul>
                     <details class="product-specs">
                         <summary>Especificações técnicas</summary>
-                        <p>Informações em preparação.</p>
+                        <div class="specs-content">
+                            <h4>Sobre a Porta de Madeira Laqueada UV</h4>
+                            <ul>
+                                <li><strong>Kit Completo:</strong> Porta pronta branco liso ou moldura inclui folha, batente, ferragens e guarnições de 7cm.</li>
+                                <li><strong>Acabamento:</strong> Pintura laqueada curada com luz ultravioleta (UV), garantindo um acabamento liso, uniforme e de alta resistência.</li>
+                                <li><strong>Durabilidade:</strong> A cura UV cria uma película protetora que não amarela com o tempo e resiste a riscos leves e à umidade das mãos.</li>
+                                <li><strong>Caixilhos (Batente):</strong> MDF-ULTRA curado equipado com borrachas de vedação, reduzindo o impacto e melhorando o isolamento entre os ambientes.</li>
+                                <li><strong>Fácil limpeza:</strong> A superfície laqueada repele poeira e facilita a manutenção do dia a dia.</li>
+                                <li><strong>Acabamento uniforme:</strong> Feita em linha industrial, costuma entregar cor e brilho mais padronizados do que pinturas manuais.</li>
+    			            </ul>
+
+    			            <h4>Onde costuma ser usada</h4>
+
+    			            <ul>
+        			            <li><strong>Ambientes internos secos:</strong> Quartos, salas de estar, escritórios e halls de entrada.</li>
+        			            <li><strong>Projetos de alto padrão:</strong> Onde o design e o acabamento impecável são prioridades.</li>	
+                            </ul>
+                        </div>
                     </details>
+
                     <div class="product-offer-card">
                         <div class="product-price">
                             <span class="offer-label">Sob consulta</span>
@@ -87,7 +126,7 @@
                     </div>
                 </div>
                 <div class="product-image">
-                    <img src="{{ url_for('static', filename='img/porta-classic.webp') }}" alt="Porta classica de Madeira">
+                    <img src="{{ url_for('static', filename='img/porta-classic.webp') }}" alt="Porta de Madeira laqueada UV branca com moldura em quarto de alto padrão">
                 </div>
             </div>
         </section>
@@ -117,7 +156,7 @@
 
         <section id="empresa" class="about-section">
             <div class="container about-grid">
-                <div class="about-image"></div>
+                <div class="about-image" role="img" aria-label="Ambiente sofisticado com porta WPC e madeira laqueada UV"></div>
                 <div class="about-text">
                     <h2>Conheça a GW Portas</h2>
                     <p>No mercado desde 2024, a GW Portas se dedica a oferecer soluções em portas prontas de alta qualidade, unindo design moderno, praticidade e durabilidade para valorizar o seu ambiente.</p>
@@ -146,7 +185,7 @@
 
         <section id="faq" class="faq-section">
             <div class="container faq-container">
-                <h2 class="section-title">Perguntas Frequentes</h2>
+                <h2 class="section-title">Perguntas Frequentes sobre Portas WPC e Madeira Laqueada</h2>
                 <div class="faq-list">
                     <details class="faq-item">
                         <summary>Vocês fazem a instalação das portas?</summary>
@@ -168,7 +207,7 @@
             </div>
         </section>
 
-        <!-- NOVO: CTA Final -->
+         
         <section class="cta-final">
             <div class="container cta-final-content">
                 <h2>Pronto para valorizar seu ambiente?</h2>

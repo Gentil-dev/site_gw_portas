@@ -1,10 +1,10 @@
  :root {
     --color-bg: #202124;
     --color-surface: #36393e;
-    --color-border: #62666c;
+    --color-border: #4a4d52;
     --color-muted: #d9d9d9;
     --color-text: #ffffff;
-    --color-accent: #c9a227;
+    --color-accent: #d4af37;
     --color-whatsapp: #16803d;
     --color-header: #191a1c;
     --color-footer: #161719;
@@ -36,29 +36,13 @@ img { display: block; max-width: 100%; height: auto; }
     text-decoration: none; 
     color: var(--color-text);
 }
-.brand-icon { 
-    flex-shrink: 0;
-    display: block; 
+.brand-logo {
+    display: block;
+    height: 48px;
+    width: auto;
+    object-fit: contain;
 }
-.brand-text { 
-    display: flex; 
-    align-items: center; 
-    gap: 0.5rem; 
-    font-size: 1.5rem; 
-}
-.brand-text strong { 
-    font-weight: 800; 
-    letter-spacing: -0.5px; 
-}
-.brand-divider { 
-    display: inline-block;
-    width: 2px; 
-    height: 1.2em; 
-    background-color: var(--color-accent); 
-}
-.brand-name { 
-    font-weight: 400; 
-}
+ 
 .main-nav { display: flex; gap: 1.5rem; }
 .main-nav a { color: var(--color-text); text-decoration: none; }
 .main-nav a:hover, .main-nav a:focus-visible { color: var(--color-accent); }
