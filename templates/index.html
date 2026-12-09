@@ -72,11 +72,17 @@
                     </details>
                     <div class="product-offer-card">
                         <div class="product-price">
-                            <span class="offer-label">Oferta especial</span>
-                            <del>De R$ 1.200,00</del>
-                            <strong>R$ 950,00</strong>
-                            <span class="offer-saving">Economize R$ 250,00</span>
-                            <small>Enquanto durar o estoque.</small>
+                            {% if dados_wpc.oferta_ativa %}
+                                <span class="offer-label">Oferta especial</span>
+                                <del>De {{ dados_wpc.preco_antigo }}</del>
+                            {% endif %}
+                            
+                            <strong>{{ dados_wpc.preco_atual }}</strong>
+                            
+                            {% if dados_wpc.oferta_ativa %}
+                                <span class="offer-saving">{{ dados_wpc.texto_economia }}</span>
+                                <small>{{ dados_wpc.texto_estoque }}</small>
+                            {% endif %}
                         </div>
                         <a class="btn btn-whatsapp" href="https://wa.me/5548996269951">Solicitar orçamento</a>
                     </div>

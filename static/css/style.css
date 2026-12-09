@@ -44,13 +44,23 @@ img { display: block; max-width: 100%; height: auto; }
 }
  
 .main-nav { display: flex; gap: 1.5rem; }
-.main-nav a { color: var(--color-text); text-decoration: none; }
+.main-nav a { color: var(--color-muted); text-decoration: none; transition: color 0.3s ease; }
 .main-nav a:hover, .main-nav a:focus-visible { color: var(--color-accent); }
+.main-nav a.active { color: var(--color-accent); }
 
 /* Botões reutilizáveis */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; text-decoration: none; }
 .btn-primary { background-color: var(--color-accent); color: var(--color-bg); }
 .btn:hover { filter: brightness(1.1); }
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+}
+.btn-outline:hover {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+}
 
 /* Seção principal */
 .hero { padding: 5rem 0; background-color: var(--color-surface); }
@@ -175,8 +185,8 @@ html { scroll-padding-top: 80px; }
     
     .whatsapp-float { right: 1rem; bottom: 1rem; }
     .menu-toggle { display: block; }
-    .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 1rem; background-color: var(--color-header); }
-    .main-nav.is-open { display: flex; }
+    .main-nav { display: flex; opacity: 0; visibility: hidden; transition: opacity 0.3s ease visibility 0.3s ease; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 1rem; background-color: var(--color-header); }
+    .main-nav.is-open { opacity: 1; visibility: visible; }
     .main-nav a { padding: 0.75rem 1rem; }
     .site-footer { padding-bottom: 5.5rem; }
     .btn-primary { width: 100%; }

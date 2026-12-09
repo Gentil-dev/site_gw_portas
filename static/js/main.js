@@ -1,4 +1,4 @@
- const menuToggle = document.querySelector(".menu-toggle");
+const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
 
 function setMenu(open) {
@@ -32,4 +32,31 @@ whatsappLinks.forEach(link => {
     link.setAttribute('target', '_blank');
     // Adiciona segurança para evitar que a nova aba tenha acesso à sua página
     link.setAttribute('rel', 'noopener noreferrer');
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const links = document.querySelectorAll('.main-nav a');
+    const secs = document.querySelectorAll('section[id], footer[id]');
+
+    const updateMenu = () => {
+        let currentId = secs[secs.length - 1].id; // Assume o último por padrão
+        const isBottom = (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50;
+
+        if (!isBottom) {
+            for (let i = secs.length - 1; i >= 0; i--) { // Laço reverso (mais rápido)
+                if (window.scrollY >= secs[i].offsetTop - 100) {
+                    currentId = secs[i].id;
+                    break;
+                }
+            }
+        }
+
+        links.forEach(link => {
+            const isActive = link.getAttribute('href').includes(`#${currentId}`);
+            link.classList.toggle('active', isActive);
+        });
+    };
+
+    updateMenu();
+    window.addEventListener('scroll', updateMenu);
 });
