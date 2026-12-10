@@ -3,5 +3,13 @@
     "preco_antigo": "R$ 1.350,00",
     "preco_atual": "R$ 950,00",
     "texto_economia": "Economize R$ 400,00",
-    "texto_estoque": "Enquanto durar o estoque."
+    "texto_estoque": "Enquanto durar o estoque.",
+    "aviso_ativo": false,
+    "aviso_texto": "Atenção para novas promoções...",
+    "foto_galeria_1": "uploads/foto1-projeto.webp",
+    "foto_galeria_2": "uploads/foto2-projeto.webp",
+    "foto_galeria_3": "uploads/foto3-projeto.webp",
+    "senha_admin": "gentleman",
+    "pergunta_secreta": "Qual a data do seu casamento?",
+    "resposta_secreta": "27/09/1985"
 }

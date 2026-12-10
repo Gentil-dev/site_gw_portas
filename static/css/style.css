@@ -64,17 +64,34 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Seção principal */
 .hero { padding: 5rem 0; background-color: var(--color-surface); }
+.hero.has-alert { padding-top: 0; }
+.hero.has-alert .hero-content { padding-top: 5rem; }
+
+.hero-alert {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    text-align: center;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
 .hero-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 4rem; }
 .hero-text h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; }
 .hero-text p { margin: 0 0 2rem; color: var(--color-muted); }
 .hero-image {
     aspect-ratio: 4 / 3;
     background-color: var(--color-border);
-    background-image: url("../img/hero-porta.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
     border-radius: 8px;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 /* Barra de Confiança */
@@ -87,8 +104,19 @@ img { display: block; max-width: 100%; height: auto; }
 /* Seções de produtos */
 .product-section { padding: 5rem 0; }
 .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 4rem; }
-.product-image { aspect-ratio: 4 / 5; background-color: var(--color-border); border-radius: 8px; }
-.product-content h2 { margin: 0 0 1rem; font-size: clamp(1.625rem, 3vw, 2rem); line-height: 1.2; }
+.product-image {
+    aspect-ratio: 4 / 5;
+    background-color: var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}.product-content h2 { margin: 0 0 1rem; font-size: clamp(1.625rem, 3vw, 2rem); line-height: 1.2; }
 .product-content p { color: var(--color-muted); }
 
 /* Lista de benefícios com ícones */
@@ -124,7 +152,19 @@ img { display: block; max-width: 100%; height: auto; }
 /* Seção institucional */
 .about-section { padding: 5rem 0; }
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 4rem; }
-.about-image { aspect-ratio: 4 / 3; background-color: var(--color-border); border-radius: 8px; }
+.about-image {
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 .about-text h2 { margin: 0 0 1rem; font-size: clamp(1.625rem, 3vw, 2rem); line-height: 1.2; }
 .about-text p { margin: 0 0 1rem; color: var(--color-muted); }
 .about-text p:last-child { margin-bottom: 0; }
@@ -176,6 +216,7 @@ html { scroll-padding-top: 80px; }
 /* Responsividade */
 @media (max-width: 768px) {
     .hero, .product-section, .about-section, .features-section, .gallery-section, .faq-section, .cta-final { padding: 3rem 0; }
+    .hero.has-alert .hero-content { padding-top: 3rem; }
     .hero-content, .product-grid, .about-grid { grid-template-columns: 1fr; gap: 2rem; }
     .product-image { grid-row: 1; }
     

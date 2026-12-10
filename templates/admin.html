@@ -16,16 +16,17 @@
         }
 
         * { box-sizing: border-box; font-family: Inter, Arial, sans-serif; }
-        body { margin: 0; background-color: #121212; color: var(--color-text); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        body { margin: 0; background-color: #121212; color: var(--color-text); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 2rem 0; }
         
-        .container { width: 100%; max-width: 500px; padding: 2rem; }
+        .container { width: 100%; max-width: 600px; padding: 1rem; }
         .card {
             background-color: var(--color-surface);
             padding: 2.5rem;
             border-radius: 8px;
             border: 1px solid var(--color-border);
         }
-        .card h1 { margin-top: 0; color: var(--color-accent); font-size: 1.5rem; text-align: center; }
+        .card h1 { margin-top: 0; color: var(--color-accent); font-size: 1.5rem; text-align: center; margin-bottom: 2rem; }
+        .card h3 { font-size: 1rem; color: var(--color-accent); margin-top: 0; margin-bottom: 1rem; }
         
         .input-group { margin-bottom: 1.5rem; text-align: left; }
         .input-group label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--color-muted); }
@@ -33,6 +34,9 @@
             width: 100%; padding: 0.75rem; border-radius: 6px;
             border: 1px solid var(--color-border); background-color: var(--color-bg);
             color: var(--color-text); font-size: 1rem;
+        }
+        .input-group input[type="file"] {
+            padding: 0.5rem; background-color: var(--color-bg); border-radius: 6px; border: 1px solid var(--color-border); width: 100%;
         }
         
         .checkbox-group { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-bottom: 1.5rem; }
@@ -52,6 +56,10 @@
         .alert { padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; text-align: center; font-weight: 600; }
         .alert-success { background-color: #16803d; color: white; }
         .alert-error { background-color: var(--color-danger); color: white; }
+
+        .hidden { display: none !important; }
+        .btn-link { background: none; color: var(--color-muted); text-decoration: underline; font-size: 0.875rem; margin-top: 1rem; border: none; cursor: pointer; width: 100%; }
+        .divider { border-top: 1px solid var(--color-border); margin: 1.5rem 0; padding-top: 1.5rem; }
     </style>
 </head>
 <body>
@@ -63,7 +71,7 @@
             {% with messages = get_flashed_messages() %}
                 {% if messages %}
                     {% for message in messages %}
-                        <div class="alert {% if 'sucesso' in message %}alert-success{% else %}alert-error{% endif %}">
+                        <div class="alert {% if 'sucesso' in message or 'confirmada' in message %}alert-success{% else %}alert-error{% endif %}">
                             {{ message }}
                         </div>
                     {% endfor %}
@@ -71,20 +79,51 @@
             {% endwith %}
 
             {% if not logado %}
-                <!-- TELA DE LOGIN -->
-                <h1>Acesso Restrito</h1>
-                <form action="{{ url_for('login') }}" method="POST">
-                    <div class="input-group">
-                        <label for="senha">Senha do Administrador</label>
-                        <input type="password" id="senha" name="senha" placeholder="Digite a senha..." required>
+                {% if recuperando %}
+                    <!-- TELA DE CRIAR NOVA SENHA (Recuperação) -->
+                    <h1>Nova Senha</h1>
+                    <form action="{{ url_for('salvar_nova_senha') }}" method="POST">
+                        <div class="input-group">
+                            <label>Digite a Nova Senha de Acesso</label>
+                            <input type="password" name="nova_senha" placeholder="Nova senha..." required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Salvar Nova Senha</button>
+                    </form>
+                {% else %}
+                    <!-- TELA DE LOGIN -->
+                    <div id="view-login">
+                        <h1>Acesso Restrito</h1>
+                        <form action="{{ url_for('login') }}" method="POST">
+                            <div class="input-group">
+                                <label for="senha">Senha do Administrador</label>
+                                <input type="password" id="senha" name="senha" placeholder="Digite a senha..." required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Entrar no Painel</button>
+                        </form>
+                        <button class="btn-link" onclick="toggleRecuperar()">Esqueci minha senha</button>
                     </div>
-                    <button type="submit" class="btn btn-primary">Entrar no Painel</button>
-                </form>
+
+                    <!-- TELA DE RECUPERAÇÃO (PIN) -->
+                    <div id="view-recuperar" class="hidden">
+                        <h1>Recuperar Senha</h1>
+                        <p style="font-size: 0.875rem; color: var(--color-muted); margin-bottom: 1.5rem; text-align: center;">Responda a pergunta secreta para redefinir sua senha.</p>
+                        <form action="{{ url_for('recuperar_senha') }}" method="POST">
+                            <div class="input-group">
+                                <label>{{ pergunta }}</label>
+                                <input type="text" name="resposta_secreta" placeholder="Sua resposta..." required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Validar Resposta</button>
+                        </form>
+                        <button class="btn-link" onclick="toggleRecuperar()">Voltar ao login</button>
+                    </div>
+                {% endif %}
+
             {% else %}
-                <!-- TELA DO PAINEL -->
-                <h1>Editar Porta WPC</h1>
-                <form action="{{ url_for('salvar_dados') }}" method="POST">
+                <!-- TELA DO PAINEL LOGADO -->
+                <h1>Editar Painel</h1>
+                <form action="{{ url_for('salvar_dados') }}" method="POST" enctype="multipart/form-data">
                     
+                    <h3>Dados da Oferta WPC</h3>
                     <label class="checkbox-group">
                         <input type="checkbox" name="oferta_ativa" {% if dados.oferta_ativa %}checked{% endif %}>
                         <span>Exibir Oferta Especial (Promoção)</span>
@@ -110,7 +149,47 @@
                         <input type="text" name="texto_estoque" value="{{ dados.texto_estoque }}" required>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                    <div class="divider">
+                        <h3>Tarja de Aviso (Hero)</h3>                        
+                        <label class="checkbox-group">
+                            <input type="checkbox" name="aviso_ativo" {% if dados.aviso_ativo %}checked{% endif %}>
+                            <span>Exibir Tarja de Aviso no Topo</span>
+                        </label>
+
+                        <div class="input-group">
+                            <label>Texto do Aviso</label>
+                            <input type="text" name="aviso_texto" value="{{ dados.aviso_texto }}" placeholder="Ex: Frete grátis para a região!">
+                        </div>
+                    </div>
+
+                    <div class="divider">
+                        <h3>Galeria de Fotos</h3>
+                    
+                        <div class="input-group">
+                            <label>Substituir Foto 1</label>
+                            <input type="file" name="foto1" accept="image/*">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Substituir Foto 2</label>
+                            <input type="file" name="foto2" accept="image/*">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Substituir Foto 3</label>
+                            <input type="file" name="foto3" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="divider">
+                        <h3>Segurança</h3>
+                        <div class="input-group">
+                            <label>Alterar Senha de Acesso (deixe em branco para manter a atual)</label>
+                            <input type="password" name="senha_admin" placeholder="Nova senha...">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Salvar Todas as Alterações</button>
                 </form>
                 
                 <div style="text-align: center;">
@@ -121,5 +200,11 @@
         </div>
     </div>
 
+    <script>
+        function toggleRecuperar() {
+            document.getElementById('view-login').classList.toggle('hidden');
+            document.getElementById('view-recuperar').classList.toggle('hidden');
+        }
+    </script>
 </body>
 </html>

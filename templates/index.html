@@ -2,7 +2,13 @@
 
 {% block content %}
     <main>
-        <section id="inicio" class="hero">
+        <section id="inicio" class="hero {% if dados_wpc.aviso_ativo %}has-alert{% endif %}">
+            {% if dados_wpc.aviso_ativo %}
+            <div class="hero-alert">
+                {{ dados_wpc.aviso_texto }}
+            </div>
+            {% endif %}
+
             <div class="container hero-content">
                 <div class="hero-text">
                     <h1>Portas que valorizam seus ambientes.</h1>
@@ -11,7 +17,8 @@
                         Conheça nossos produtos
                     </a>
                 </div>
-                <div class="hero-image" role="img" aria-label="Porta branca premium instalada em ambiente moderno de alto padrão"></div>
+                <div class="hero-image">
+                    <img src="{{ url_for('static', filename='img/hero-porta.webp') }}" alt="Porta branca premium instalada em ambiente moderno de alto padrão"></div>
             </div>
         </section>
 
@@ -34,7 +41,11 @@
 
         <section id="wpc" class="product-section">
             <div class="container product-grid">
-                <img src="{{ url_for('static', filename='img/porta-wpc.webp') }}" alt="Porta WPC branca à prova d'água com batente e guarnições em banheiro moderno">
+
+                <div class="product-image">
+                    <img src="{{ url_for('static', filename='img/wpc-porta.webp') }}" alt="Porta WPC branca à prova d'água com batente e guarnições em banheiro moderno">
+                </div>
+
                 <div class="product-content">
                     <h2>Porta WPC Branca: Resistência e Elegância</h2>
                     <p>Ideal para ambientes úmidos.</p>
@@ -132,7 +143,7 @@
                     </div>
                 </div>
                 <div class="product-image">
-                    <img src="{{ url_for('static', filename='img/porta-classic.webp') }}" alt="Porta de Madeira laqueada UV branca com moldura em quarto de alto padrão">
+                    <img src="{{ url_for('static', filename='img/madeira-porta.webp') }}" alt="Porta de Madeira laqueada UV branca com moldura em quarto de alto padrão">
                 </div>
             </div>
         </section>
@@ -162,7 +173,9 @@
 
         <section id="empresa" class="about-section">
             <div class="container about-grid">
-                <div class="about-image" role="img" aria-label="Ambiente sofisticado com porta WPC e madeira laqueada UV"></div>
+                <div class="about-image">
+                    <img src="{{ url_for('static', filename='img/logo-gw-azul.png') }}" alt="Ambiente sofisticado com porta WPC e madeira laqueada UV">
+                </div>
                 <div class="about-text">
                     <h2>Conheça a GW Portas</h2>
                     <p>No mercado desde 2024, a GW Portas se dedica a oferecer soluções em portas prontas de alta qualidade, unindo design moderno, praticidade e durabilidade para valorizar o seu ambiente.</p>
@@ -177,10 +190,15 @@
                 <h2 class="section-title">Nossos Projetos</h2>
                 <p class="section-subtitle">Confira algumas das portas que transformaram ambientes reais.</p>
                 <div class="gallery-grid">
-                    <div class="gallery-item"><img src="{{ url_for('static', filename='img/foto1-projeto.webp') }}" alt="Projeto de porta WPC"></div>                        
-                    <div class="gallery-item"><img src="{{ url_for('static', filename='img/foto2-projeto.webp') }}" alt="Projeto porta madeira laqueada UV"></div>                        
-                    <div class="gallery-item"><img src="{{ url_for('static', filename='img/foto-projeto.webp') }}" alt="Projeto de porta WPC"></div> 
-                       
+                    <div class="gallery-item">
+                        <img src="{{ url_for('static', filename=dados_wpc.foto_galeria_1) }}" alt="Projeto de porta WPC">
+                    </div>                        
+                    <div class="gallery-item">
+                        <img src="{{ url_for('static', filename=dados_wpc.foto_galeria_2) }}" alt="Projeto porta madeira laqueada UV">
+                    </div>                        
+                    <div class="gallery-item">
+                        <img src="{{ url_for('static', filename=dados_wpc.foto_galeria_3) }}" alt="Projeto de porta WPC">
+                    </div> 
                 </div>
                 <div class="gallery-cta">
                     <a href="https://www.instagram.com/gentil_gwportas" target="_blank" rel="noopener" class="btn btn-primary">
